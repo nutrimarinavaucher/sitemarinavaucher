@@ -26,6 +26,10 @@ WEBP_QUALIDADE = 80
 LARGURA_PEQUENA = 480
 OG_LARGURA_MAX = 1200
 
+# E-book Festas com Equilíbrio (página /guia-de-final-de-ano)
+GUIA_CHECKOUT = "#comprar"  # TODO: link do checkout da Kiwify
+GUIA_PRECO = "R$ 27,90"
+
 MESES = ["", "janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho",
          "agosto", "setembro", "outubro", "novembro", "dezembro"]
 
@@ -398,8 +402,141 @@ def construir():
         pagina(caminho, a["titulo_seo"], a["descricao"], conteudo, og,
                ld=[servico, migalhas(("Início", "/"), (sem_tags(a["titulo"]), caminho))])
 
+    # Guia de final de ano: página de venda do e-book (Kiwify), fora do menu
+    guia_receitas = [
+        ("Entradas e saladas", "Salada tropical · Tabule de quinoa com romã e hortelã · Salada de lentilha com cenoura assada · Bruschetta de Natal · Pastinha de ricota com melado e alecrim · Antepasto de berinjela · Bolinho de bacalhau"),
+        ("Pratos principais", "Peru ao molho de laranja · Bacalhau com batatas e brócolis"),
+        ("Acompanhamentos", "Arroz natalino · Farofa natalina · Salpicão"),
+        ("Sobremesas", "Mousse de maracujá sem açúcar · Rabanada · Bolo de panetone · Torta de maçã · Pavê de morango · Pêssegos grelhados com iogurte e castanhas"),
+        ("Bebidas sem álcool", "Drink de uva verde com limão-siciliano · Drink de abacaxi com hortelã · Drink de limão-siciliano e maracujá · Sangria sem álcool"),
+    ]
+    guia = """  <section class="hero" aria-labelledby="guia-title">
+    <div class="wrap">
+      <div class="hero-text">
+        <p class="eyebrow">E-book · Guia de final de ano</p>
+        <h1 id="guia-title">Festas com <em>equilíbrio</em></h1>
+        <p class="lead">Orientações práticas e 22 receitas mais leves para aproveitares o Natal e o Ano-Novo com sabor, leveza e sem culpa.</p>
+        <div class="facts"><span class="chip">PDF · 34 páginas</span><span class="chip">22 receitas</span><span class="chip">Acesso imediato</span></div>
+        <div class="hero-actions"><a class="btn" href="{checkout}">Quero o meu guia · {preco} <span class="arrow" aria-hidden="true">&rarr;</span></a></div>
+      </div>
+      <div class="art soft" style="aspect-ratio:909/1287;max-width:380px;width:100%;margin-inline:auto;border-radius:6px;box-shadow:0 30px 60px -30px rgba(174,102,71,.45)"><img src="/img/guia-final-capa.jpg" alt="Capa do e-book Festas com Equilíbrio: Papai Noel sentado numa poltrona, com uma fatia de panetone e uma taça de frutas"></div>
+    </div>
+  </section>
+
+  <section class="band alt" aria-labelledby="guia-dentro-title">
+    <div class="wrap">
+      <div class="band-head center">
+        <p class="eyebrow">O que tem dentro</p>
+        <h2 id="guia-dentro-title">Mais do que um livro de <em>receitas</em></h2>
+        <p class="lead">Orientações com base científica, explicadas de forma simples, para entenderes o que fazer e por quê.</p>
+      </div>
+      <div class="priorities six">
+        <div class="prio"><strong>Prato de festa equilibrado</strong><p>Proporções simples para montar o prato e por que a ordem dos alimentos faz diferença na saciedade e na glicemia.</p></div>
+        <div class="prio"><strong>Água e álcool</strong><p>Hidratação no calor do verão e estratégias para o álcool, com orientações para gestantes, lactantes e casais tentantes.</p></div>
+        <div class="prio"><strong>Segurança dos alimentos</strong><p>Como servir, guardar e reaquecer a comida da ceia para que a festa não termine em mal-estar.</p></div>
+        <div class="prio"><strong>Por que a balança sobe</strong><p>O que é água, o que é glicogênio e por que o peso a mais depois das festas não significa ganho de gordura.</p></div>
+        <div class="prio"><strong>De volta à rotina</strong><p>Um checklist para retomar a alimentação sem loucuras, sem detox e sem compensações.</p></div>
+        <div class="prio"><strong>22 receitas</strong><p>Da entrada ao brinde, com rendimento, tempo de preparo e uma dica da nutricionista em cada uma.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="guia-paginas-title">
+    <div class="wrap">
+      <div class="band-head center">
+        <p class="eyebrow">Por dentro do guia</p>
+        <h2 id="guia-paginas-title">Bonito de ler, <em>fácil de usar</em></h2>
+      </div>
+      <div class="plans" style="margin-top:0;align-items:start">
+        <figure class="inline-photo"><img src="/img/guia-final-pag-prato.jpg" alt="Página do guia que mostra como montar o prato de festa, com um prato dividido em metade saladas, um quarto proteínas e um quarto acompanhamentos" style="aspect-ratio:auto;border-radius:4px;box-shadow:0 18px 40px -24px rgba(90,55,35,.45)"><figcaption>Monte o teu prato de festa</figcaption></figure>
+        <figure class="inline-photo"><img src="/img/guia-final-pag-receita.jpg" alt="Página de receita do guia: peru ao molho de laranja, com ingredientes, modo de preparo e dica da nutri" style="aspect-ratio:auto;border-radius:4px;box-shadow:0 18px 40px -24px rgba(90,55,35,.45)"><figcaption>Receitas com passo a passo e dica da nutri</figcaption></figure>
+        <figure class="inline-photo"><img src="/img/guia-final-pag-dicas.jpg" alt="Página do guia com seis dicas para curtir as festas" style="aspect-ratio:auto;border-radius:4px;box-shadow:0 18px 40px -24px rgba(90,55,35,.45)"><figcaption>6 dicas para lembrar</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" aria-labelledby="guia-receitas-title">
+    <div class="wrap">
+      <div class="band-head center">
+        <p class="eyebrow">As receitas</p>
+        <h2 id="guia-receitas-title">Da entrada ao <em>brinde</em></h2>
+        <p class="lead">Versões mais leves e nutritivas dos clássicos de fim de ano, e algumas novidades.</p>
+      </div>
+      <div class="priorities six">
+{receitas}
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="guia-quem-title">
+    <div class="wrap about">
+      <div class="about-text">
+        <p class="eyebrow">Para quem é</p>
+        <h2 id="guia-quem-title">Para celebrar sem abrir <em>mão de nada</em></h2>
+        <ul class="checklist" style="display:grid;gap:14px;margin:0">
+          <li>Para quem quer aproveitar as festas sem culpa e sem exageros.</li>
+          <li>Para quem vai receber em casa e procura opções mais leves para a ceia.</li>
+          <li>Para gestantes, lactantes e casais tentantes que querem orientações seguras para este período.</li>
+          <li>Para quem quer opções sem álcool para brindar.</li>
+        </ul>
+      </div>
+      <div class="about-text">
+        <p class="quote">“O que define os teus resultados é aquilo que fazes na maior parte do tempo. As ceias de Natal e de Ano-Novo são exceções, e está tudo bem que sejam.”</p>
+        <p class="lead">Marina Vaucher, nutricionista · CRN 15651</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="comprar" aria-labelledby="guia-comprar-title">
+    <div class="wrap">
+      <div class="plan featured" style="max-width:560px;margin-inline:auto;text-align:center;justify-items:center;gap:14px">
+        <p class="kicker">E-book em PDF</p>
+        <h2 id="guia-comprar-title" style="color:var(--on-accent)">Festas com <em style="color:var(--on-accent)">equilíbrio</em></h2>
+        <ul class="perks" style="width:100%;text-align:left">
+          <li>Orientações para durante e depois das festas</li>
+          <li>22 receitas, incluindo 4 drinks sem álcool</li>
+          <li>34 páginas para ler no celular, no computador ou imprimir</li>
+          <li>Acesso imediato após a confirmação do pagamento</li>
+        </ul>
+        <h3 style="font-style:normal;font-size:2.6rem;margin-top:6px">{preco}</h3>
+        <p>Pagamento único por Pix ou cartão</p>
+        <a class="btn light" href="{checkout}">Quero o meu guia <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <p style="font-size:0.8rem">Compra processada com segurança pela Kiwify.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="guia-duvidas-title">
+    <div class="wrap faq-grid">
+      <div class="band-head">
+        <p class="eyebrow">Dúvidas</p>
+        <h2 id="guia-duvidas-title">Perguntas <em>frequentes</em></h2>
+      </div>
+      <div class="faq">
+        <details><summary>Como recebo o e-book?</summary><p>Assim que o pagamento é confirmado, recebes por e-mail o acesso à área de membros da Kiwify, onde o PDF fica disponível para download. No Pix, a liberação costuma ser imediata.</p></details>
+        <details><summary>Consigo ler no celular? Posso imprimir?</summary><p>Sim. O guia é um PDF em formato A4, que podes ler no celular, no tablet ou no computador, e também imprimir.</p></details>
+        <details><summary>As orientações servem para gestantes e tentantes?</summary><p>O guia traz cuidados específicos para gestantes, lactantes e casais tentantes, como o álcool e a segurança dos alimentos. Ainda assim, são orientações gerais: segue sempre as recomendações do teu plano alimentar.</p></details>
+        <details><summary>O guia substitui uma consulta?</summary><p>Não. O material traz orientações gerais e não substitui o acompanhamento nutricional individualizado.</p></details>
+        <details><summary>Quais são as formas de pagamento?</summary><p>Pix e cartão de crédito, pelo checkout seguro da Kiwify.</p></details>
+      </div>
+    </div>
+  </section>
+""".format(checkout=esc(GUIA_CHECKOUT), preco=GUIA_PRECO, receitas="\n".join(
+        '        <div class="prio"><strong>%s</strong><p>%s</p></div>' % (c, r) for c, r in guia_receitas))
+    og_guia = imagem_og("guia-de-final-de-ano", "guia-final-og.jpg", "50% 50%") + (
+        "Capa do e-book Festas com Equilíbrio, guia de final de ano da nutricionista Marina Vaucher",)
+    produto_guia = {"@context": "https://schema.org", "@type": "Product", "name": "Festas com Equilíbrio: Guia de Final de Ano",
+                    "description": "E-book com orientações e 22 receitas mais leves para o Natal e o Ano-Novo.",
+                    "image": og_guia[0], "brand": {"@type": "Brand", "name": "Marina Vaucher Nutricionista"},
+                    "offers": {"@type": "Offer", "price": GUIA_PRECO.replace("R$", "").strip().replace(",", "."),
+                               "priceCurrency": "BRL", "availability": "https://schema.org/InStock", "url": SITE + "/guia-de-final-de-ano"}}
+    pagina("/guia-de-final-de-ano", "Festas com Equilíbrio: guia de final de ano | Marina Vaucher, nutricionista",
+           "E-book da nutricionista Marina Vaucher com orientações e 22 receitas mais leves para aproveitar o Natal e o Ano-Novo com equilíbrio e sem culpa.",
+           guia, og_guia, ld=[produto_guia, migalhas(("Início", "/"), ("Guia de final de ano", "/guia-de-final-de-ano"))],
+           tipo="product", prioritarias=1)
+
     # 404
-    nao_encontrada = """  <section class="band notfound" aria-labelledby="erro-title">
+    nao_encontrada ="""  <section class="band notfound" aria-labelledby="erro-title">
     <div class="wrap">
       <div class="band-head center">
         <p class="eyebrow">Erro 404</p>
