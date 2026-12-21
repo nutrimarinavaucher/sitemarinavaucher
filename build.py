@@ -402,6 +402,101 @@ def construir():
         pagina(caminho, a["titulo_seo"], a["descricao"], conteudo, og,
                ld=[servico, migalhas(("Início", "/"), (sem_tags(a["titulo"]), caminho))])
 
+    # Acompanhamento: página de venda do acompanhamento nutricional, fora do menu.
+    # Reaproveita blocos da página inicial (áreas, etapas, incluído, planos, depoimentos, dúvidas)
+    # para que os textos aprovados fiquem iguais nos dois lugares. Sem fotos da Marina.
+    def bloco(padrao):
+        m = re.search(padrao, inicio, re.S)
+        if not m:
+            raise SystemExit("Bloco não encontrado em inicio.html: " + padrao)
+        return m.group(0)
+
+    zap_acomp = zap.replace("vim%20pelo%20site", "vim%20pela%20p%C3%A1gina%20de%20acompanhamento%20do%20site")
+    pg_areas = bloco(r'<div class="areas">.*?</div>(?=\s*<div class="section-cta">)')
+    pg_etapas = bloco(r'<ol class="steps">.*?</ol>')
+    pg_incluido = bloco(r'<div class="included">.*?</ul>\s*</div>')
+    pg_formatos = bloco(r'<div class="formats">.*?</div>')
+    pg_planos = bloco(r'<div class="plans">.*?</article>\s*</div>')
+    pg_notas = bloco(r'<div class="notes3 notes2">\s*<div>.*?</div>\s*<div>.*?</div>\s*</div>')
+    pg_depoimentos = bloco(r'<section id="depoimentos".*?</section>')
+    pg_duvidas = re.sub(r'\s*<div class="art arch faq-photo">.*?</div>', "", bloco(r'<section id="duvidas".*?</section>'), flags=re.S)
+    acompanhamento = """  <section class="hero" aria-labelledby="acomp-title">
+    <div class="wrap">
+      <div class="hero-text">
+        <p class="eyebrow">Acompanhamento nutricional</p>
+        <h1 id="acomp-title">Um acompanhamento feito para <em>a tua história</em>.</h1>
+        <p class="lead">Nutrição individualizada e baseada em evidência, presencial em Porto Alegre ou online. Com tempo de consulta, leitura atenta dos teus exames e um plano que cabe na tua rotina.</p>
+        <div class="hero-actions">
+          <a class="btn" href="{zap}" target="_blank" rel="noopener">Agendar pelo WhatsApp <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="btn ghost" href="#planos">Conhecer os planos</a>
+        </div>
+        <div class="facts" aria-label="Informações rápidas">
+          <span class="chip">CRN 15651</span>
+          <span class="chip">Presencial e online</span>
+          <span class="chip">Atendimento clínico desde 2019</span>
+        </div>
+      </div>
+      <div class="collage">
+        <div class="art arch"><img src="/img/torrada.jpg" alt="Café da manhã com torrada, frutas e queijo sobre uma bancada clara, ao lado de uma caneca de vidro" style="object-position:50% 50%"></div>
+        <div class="art round"><img src="/img/frutas.jpg" alt="Tigela com morangos, melão e banana" style="object-position:50% 45%"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" aria-labelledby="acomp-areas-title">
+    <div class="wrap">
+      <div class="band-head center">
+        <p class="eyebrow">Para quem é</p>
+        <h2 id="acomp-areas-title">Onde a nutrição <em>faz diferença</em></h2>
+        <p class="lead">Acompanho mulheres, homens e casais em diferentes fases da vida. Se o teu objetivo não estiver aqui, na primeira consulta a gente define juntos o melhor caminho.</p>
+      </div>
+      {areas}
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="acomp-como-title">
+    <div class="wrap">
+      <div class="process">
+        <div class="process-media">
+          <div class="art soft"><img src="/img/gestante-cozinha.jpg" alt="Mulher preparando legumes e frutas na bancada de uma cozinha clara" style="object-position:50% 40%"></div>
+        </div>
+        <div>
+          <div class="band-head">
+            <p class="eyebrow">Como funciona</p>
+            <h2 id="acomp-como-title">Do primeiro contato às <em>consultas seguintes</em></h2>
+          </div>
+          {etapas}
+          {incluido}
+          {formatos}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" aria-label="Planos de acompanhamento">
+    <div class="wrap">
+      {planos}
+      {notas}
+    </div>
+  </section>
+
+{depoimentos}
+
+{duvidas}
+""".format(zap=zap_acomp, areas=pg_areas, etapas=pg_etapas, incluido=pg_incluido, formatos=pg_formatos,
+           planos=pg_planos, notas=pg_notas, depoimentos=pg_depoimentos, duvidas=pg_duvidas)
+    acompanhamento = acompanhamento.replace(zap, zap_acomp)
+    og_acomp = imagem_og("acompanhamento", "torrada.jpg", "50% 50%") + (
+        "Café da manhã com torrada e frutas sobre uma bancada clara",)
+    servico_acomp = {"@context": "https://schema.org", "@type": "Service", "name": "Acompanhamento nutricional",
+                     "description": "Acompanhamento nutricional individualizado, presencial em Porto Alegre e online, com planos de 3 e 5 consultas e plano em dupla.",
+                     "url": SITE + "/acompanhamento", "provider": {"@id": SITE + "/#negocio"},
+                     "areaServed": [{"@type": "City", "name": "Porto Alegre"}, {"@type": "Country", "name": "Brasil"}]}
+    pagina("/acompanhamento", "Acompanhamento nutricional em Porto Alegre e online | Marina Vaucher",
+           "Acompanhamento nutricional individualizado com a nutricionista Marina Vaucher (CRN 15651): fertilidade, gestação, saúde da mulher, saúde metabólica e composição corporal. Presencial em Porto Alegre e online.",
+           acompanhamento, og_acomp, ld=[servico_acomp, migalhas(("Início", "/"), ("Acompanhamento nutricional", "/acompanhamento"))],
+           prioritarias=2)
+
     # Guia de final de ano: página de venda do e-book (Kiwify), fora do menu
     guia_receitas = [
         ("Entradas e saladas", "Salada tropical · Tabule de quinoa com romã e hortelã · Salada de lentilha com cenoura assada · Bruschetta de Natal · Pastinha de ricota com melado e alecrim · Antepasto de berinjela · Bolinho de bacalhau"),
