@@ -27,7 +27,7 @@ LARGURA_PEQUENA = 480
 OG_LARGURA_MAX = 1200
 
 # E-book Festas com Equilíbrio (página /guia-de-final-de-ano)
-GUIA_CHECKOUT = "#comprar"  # TODO: link do checkout da Kiwify
+GUIA_CHECKOUT = "https://pay.kiwify.com.br/nsO0TcQ"
 GUIA_PRECO = "R$ 27,90"
 
 MESES = ["", "janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho",
